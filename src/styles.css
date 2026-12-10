@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #05070e;
+  --color-bg-2: #0c1220;
+  --color-surface: #101826;
+  --color-surface-2: #162033;
+  --color-line: #243044;
+  --color-fg: #e7eef8;
+  --color-muted: #93a4bd;
+  --color-cyan: #3ee0ff;
+  --color-cyan-dim: #123844;
+  --color-violet: #9b8cff;
+  --color-danger: #ff8d7a;
+  --color-warn: #e2b48a;
+  --color-ok: #8fd0b0;
+  --radius-card: 0.9rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer components {
+  .card {
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+  }
+
+  .tap {
+    min-height: 2.75rem;
+    border-radius: 0.7rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface-2);
+    padding-inline: 0.9rem;
+    text-align: left;
+    font-size: 0.95rem;
+    color: var(--color-fg);
+  }
+
+  .tap:disabled {
+    opacity: 0.45;
+  }
+
+  .tap-primary {
+    border-color: transparent;
+    background: var(--color-cyan);
+    color: #062028;
+    font-weight: 600;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border-radius: 0.7rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-bg);
+    padding-inline: 0.75rem;
+    color: var(--color-fg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .urgent-bar {
+    animation: urgent-fade 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes urgent-fade {
+  50% {
+    opacity: 0.72;
+  }
+}
