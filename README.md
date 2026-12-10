@@ -39,3 +39,18 @@ The orchestrator decides which engine runs, what is missing, and whether the nex
 - `src/lib/ccu/engine.test.ts` — the limb examination, the withheld plan, GCS, KDIGO, DKA, and frame timing
 
 Illustrative sessions are labeled as such. The unilateral-limb case is the worked example: erythema and swelling are not cellulitis until warmth and tenderness are confirmed, and DVT and abscess stay on the list.
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+The clinical rules are checked separately from the interface:
+
+```bash
+node --experimental-strip-types --test src/lib/ccu/engine.test.ts
+```
+
+The session stays in the browser. There is no account and no patient database.
